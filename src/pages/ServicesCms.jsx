@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
-import { adminApi } from "../api.js";
+import { adminApi, assetUrl } from "../api.js";
 
 const EMPTY = {
   slug: "",
@@ -190,7 +190,7 @@ export default function ServicesCms() {
           <div className="field full">
             <label>Course Photo URL (Optional)</label>
             <div className="media-picker-row">
-              {form.image_url && <img src={form.image_url} alt="Course" className="preview-thumb" />}
+              {form.image_url && <img src={assetUrl(form.image_url)} alt="Course" className="preview-thumb" />}
               <input
                 type="text"
                 className="input"
@@ -246,7 +246,7 @@ export default function ServicesCms() {
                 <td>{item.short_description}</td>
                 <td>
                   {item.image_url ? (
-                    <img src={item.image_url} alt={item.title} className="preview-thumb" />
+                    <img src={assetUrl(item.image_url)} alt={item.title} className="preview-thumb" />
                   ) : (
                     <span className="cell-sub">None</span>
                   )}

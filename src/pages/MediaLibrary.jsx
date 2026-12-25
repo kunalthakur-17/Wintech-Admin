@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Copy, Eye, EyeOff, Image as ImageIcon, Star, Trash2, Upload } from "lucide-react";
-import { adminApi } from "../api.js";
+import { adminApi, assetUrl } from "../api.js";
 
 function formatSize(bytes) {
   if (bytes < 1024) return `${bytes} B`;
@@ -244,7 +244,7 @@ export default function MediaLibrary() {
             <div key={file.filename} className="media-card">
               <div className="media-thumb">
                 <img
-                  src={file.url}
+                  src={assetUrl(file.url)}
                   alt={file.filename}
                   style={
                     file.filename.includes("logo")

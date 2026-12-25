@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Save } from "lucide-react";
-import { adminApi } from "../api.js";
+import { adminApi, assetUrl } from "../api.js";
 
 export default function SiteSettings() {
   const [form, setForm] = useState(null);
@@ -113,7 +113,7 @@ export default function SiteSettings() {
             <div className="field">
               <label>Official Logo Image URL</label>
               <div className="media-picker-row">
-                {form.logo_url && <img src={form.logo_url} alt="Logo" className="preview-thumb" style={{ objectFit: "contain" }} />}
+                {form.logo_url && <img src={assetUrl(form.logo_url)} alt="Logo" className="preview-thumb" style={{ objectFit: "contain" }} />}
                 <input
                   type="text"
                   name="logo_url"
@@ -132,7 +132,7 @@ export default function SiteSettings() {
             <div className="field">
               <label>Hero Event Photo URL</label>
               <div className="media-picker-row">
-                {form.hero_image_url && <img src={form.hero_image_url} alt="Hero" className="preview-thumb" />}
+                {form.hero_image_url && <img src={assetUrl(form.hero_image_url)} alt="Hero" className="preview-thumb" />}
                 <input
                   type="text"
                   name="hero_image_url"

@@ -1,4 +1,15 @@
-const API_BASE = import.meta.env.VITE_API_BASE || "";
+const API_BASE = (
+  import.meta.env.VITE_API_BASE ||
+  (import.meta.env.PROD ? "https://wintech-backend.vercel.app" : "")
+).replace(/\/+$/, "");
+
+export function assetUrl(url) {
+  if (!url) return "";
+  if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:")) {
+    return url;
+  }
+  return `${API_BASE}${url.startsWith("/") ? "" : "/"}${url}`;
+}
 
 async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {

@@ -18,6 +18,7 @@ import ServicesCms from "./pages/ServicesCms.jsx";
 import DemosCms from "./pages/DemosCms.jsx";
 import CelebrationsCms from "./pages/CelebrationsCms.jsx";
 import MediaLibrary from "./pages/MediaLibrary.jsx";
+import { assetUrl } from "./api.js";
 
 const WEBSITE_URL = import.meta.env.VITE_WEBSITE_URL || "http://127.0.0.1:5173";
 
@@ -26,7 +27,7 @@ export default function App() {
     <div className="layout">
       <aside className="sidebar">
         <div className="sidebar-brand">
-          <img src="/uploads/wintech-logo.jpg" alt="Wintech India" />
+          <img src={assetUrl("/uploads/wintech-logo.jpg")} alt="Wintech India" />
           <div>
             <strong>Wintech India</strong>
             <span>Admin CMS</span>
