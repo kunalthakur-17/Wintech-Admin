@@ -3,12 +3,21 @@ const API_BASE = (
   (import.meta.env.PROD ? "https://wintech-backend.vercel.app" : "")
 ).replace(/\/+$/, "");
 
+const SEED_LOCAL_ASSETS = new Set([
+  "/uploads/wintech-logo.jpg",
+  "/uploads/wintech-stage-event.jpg",
+]);
+
 export function assetUrl(url) {
   if (!url) return "";
   if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:")) {
     return url;
   }
-  return `${API_BASE}${url.startsWith("/") ? "" : "/"}${url}`;
+  const normalized = `${url.startsWith("/") ? "" : "/"}${url}`;
+  if (SEED_LOCAL_ASSETS.has(normalized)) {
+    return normalized;
+  }
+  return `${API_BASE}${normalized}`;
 }
 
 async function request(path, options = {}) {
