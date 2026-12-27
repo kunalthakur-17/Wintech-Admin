@@ -1,3 +1,4 @@
+// Demo Videos CMS page: add, edit, and delete video lessons and student stories (auto-extracts YouTube IDs).
 import { useEffect, useState } from "react";
 import { ExternalLink, Pencil, Plus, Trash2, X } from "lucide-react";
 import { adminApi } from "../api.js";

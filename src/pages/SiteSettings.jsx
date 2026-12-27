@@ -1,3 +1,4 @@
+// Site Settings page: edit global branding, hero text, founder info, mission, contact details, and image URLs.
 import { useEffect, useState } from "react";
 import { Save } from "lucide-react";
 import { adminApi, assetUrl } from "../api.js";

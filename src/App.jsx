@@ -1,3 +1,4 @@
+// Admin CMS layout: persistent sidebar navigation and routes for every management page.
 import { Navigate, NavLink, Route, Routes } from "react-router-dom";
 import {
   Award,

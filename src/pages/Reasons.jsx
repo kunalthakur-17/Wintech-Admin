@@ -1,3 +1,4 @@
+// Why Join List page: add, edit, reorder, and delete reasons shown on the website homepage.
 import { useEffect, useState } from "react";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
 import { adminApi } from "../api.js";

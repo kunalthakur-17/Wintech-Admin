@@ -1,3 +1,4 @@
+// Dashboard overview showing live database counts and quick links to every CMS section.
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ExternalLink, RefreshCw } from "lucide-react";

@@ -1,3 +1,4 @@
+// Applications page: search, filter by status, edit statuses inline, and delete student inquiries.
 import { useCallback, useEffect, useState } from "react";
 import { RefreshCw, Trash2 } from "lucide-react";
 import { adminApi } from "../api.js";

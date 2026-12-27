@@ -1,3 +1,4 @@
+// Celebrations CMS page: manage events, awards (with custom type text), and the student friend list.
 import { useEffect, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { adminApi } from "../api.js";

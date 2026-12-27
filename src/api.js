@@ -1,3 +1,5 @@
+// Backend API helper for the standalone Admin CMS app.
+// Uses the local Vite proxy during dev and the Vercel backend URL in production.
 const API_BASE = (
   import.meta.env.VITE_API_BASE ||
   (import.meta.env.PROD ? "https://wintech-backend.vercel.app" : "")
@@ -8,6 +10,7 @@ const SEED_LOCAL_ASSETS = new Set([
   "/uploads/wintech-stage-event.jpg",
 ]);
 
+// Turn relative /uploads paths into full URLs (keeping the two bundled seed images local).
 export function assetUrl(url) {
   if (!url) return "";
   if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:")) {
@@ -20,6 +23,7 @@ export function assetUrl(url) {
   return `${API_BASE}${normalized}`;
 }
 
+// Shared fetch wrapper with readable error handling for FastAPI responses.
 async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {
     headers: {
@@ -50,6 +54,7 @@ async function request(path, options = {}) {
   return res.json();
 }
 
+// All Admin CMS API calls (settings, reasons, courses, videos, celebrations, gallery, media, applications).
 export const adminApi = {
   getSummary: () => request("/api/admin/summary"),
 

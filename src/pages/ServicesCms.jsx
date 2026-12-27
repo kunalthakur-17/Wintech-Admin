@@ -1,3 +1,4 @@
+// Courses / Services CMS page: add, edit, and delete programs, highlights, icons, and photos.
 import { useEffect, useState } from "react";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
 import { adminApi, assetUrl } from "../api.js";

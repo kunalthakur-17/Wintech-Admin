@@ -1,3 +1,4 @@
+// Photos & Media page: upload real images, toggle gallery visibility, set Logo/Hero, and view where each photo is used.
 import { useEffect, useRef, useState } from "react";
 import { Copy, Eye, EyeOff, Image as ImageIcon, Star, Trash2, Upload } from "lucide-react";
 import { adminApi, assetUrl } from "../api.js";
